@@ -7,7 +7,7 @@ import {
   GcdsTopNav,
 } from '@gcds-core/components-react';
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useHref, useLocation } from 'react-router-dom';
 
 const footerLinks = {
   'Privacy notice': 'https://www.canada.ca/en/transparency/privacy.html',
@@ -16,9 +16,13 @@ const footerLinks = {
 
 export default function DemoLayout({ children }) {
   const location = useLocation();
+  const homeHref = useHref('/');
+  const portalHref = useHref('/portal');
+  const applicationHref = useHref('/applications/new/frequency');
+  const currentHref = useHref(location.pathname);
   const isFrench = new URLSearchParams(location.search).get('lang') === 'fr';
   const otherLanguage = isFrench ? 'en' : 'fr';
-  const languageHref = `${location.pathname}?lang=${otherLanguage}`;
+  const languageHref = `${currentHref}?lang=${otherLanguage}`;
 
   useEffect(() => {
     document.getElementById('main-content')?.focus();
@@ -32,9 +36,9 @@ export default function DemoLayout({ children }) {
         skipToHref="#main-content"
       >
         <GcdsTopNav label="NCLL Portal navigation" alignment="end" slot="menu">
-          <GcdsNavLink href="/" slot="home">NCLL Portal</GcdsNavLink>
-          <GcdsNavLink href="/portal">Demo dashboard</GcdsNavLink>
-          <GcdsNavLink href="/applications/new/frequency">Sample application</GcdsNavLink>
+          <GcdsNavLink href={homeHref} slot="home">NCLL Portal</GcdsNavLink>
+          <GcdsNavLink href={portalHref}>Demo dashboard</GcdsNavLink>
+          <GcdsNavLink href={applicationHref}>Sample application</GcdsNavLink>
         </GcdsTopNav>
       </GcdsHeader>
 

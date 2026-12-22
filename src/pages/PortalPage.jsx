@@ -4,8 +4,11 @@ import {
   GcdsGrid,
   GcdsHeading,
 } from '@gcds-core/components-react';
+import { useHref } from 'react-router-dom';
 
 export default function PortalPage() {
+  const applicationHref = useHref('/applications/new/frequency');
+
   return (
     <div className="page-stack d-grid gap-600">
       <div className="page-heading">
@@ -15,7 +18,7 @@ export default function PortalPage() {
       </div>
 
       <GcdsCard
-        href="/applications/new/frequency"
+        href={applicationHref}
         cardTitle="Start a new application"
         cardTitleTag="h2"
         description="Choose a placeholder frequency band, then explore a five-part sample flow. Nothing is submitted."
@@ -37,7 +40,7 @@ export default function PortalPage() {
           <GcdsHeading tag="h2">Applications</GcdsHeading>
           <p className="status-label">1 demo draft</p>
           <p>This sample draft is not an official application or record.</p>
-          <a href="/applications/new/frequency">Continue the sample flow</a>
+          <a href={applicationHref}>Continue the sample flow</a>
         </GcdsContainer>
         <GcdsContainer id="licences" border padding="600">
           <GcdsHeading tag="h2">Licences</GcdsHeading>

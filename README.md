@@ -27,6 +27,15 @@ The application fields accept fictional entries for demonstrating validation and
 
 An isolated comparison preview is available at `/map-comparison.html`. It presents two unofficial, project-specific patterns on a synthetic grid and remains separate from the application flow. It does not use OpenStreetMap tiles or geographic data.
 
+## Live demo deployment
+
+The `Deploy demo to GitHub Pages` workflow publishes the application from the
+`guerrera1-ncll-gcds-portal-demo` branch to
+`https://guerrera1.github.io/NCLL-portal-gcds-example/`. It builds the app with the repository
+base path and a GitHub Pages `404.html` fallback so application routes can be opened or refreshed
+directly. The separate comparison preview is excluded from the deployed site. The default branch
+is not used for deployment.
+
 ## Scope and language status
 
 This standalone prototype uses official GC Design System React components and CSS Shortcuts, with an unofficial Leaflet map composition. It contains no production authentication, application records, backend, geocoder, or connection to a Government of Canada service. English copy is provided; French is not yet translated. A language control makes the incomplete French status explicit rather than presenting English as a finished translation.
