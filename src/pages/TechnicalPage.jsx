@@ -1,12 +1,12 @@
-import { GcdsInput, GcdsSelect } from '@gcds-core/components-react';
-import { useNavigate } from 'react-router-dom';
+import { GcdsInput, GcdsRadios } from '@gcds-core/components-react';
 import ApplicationStepLayout from '../components/ApplicationStepLayout.jsx';
 import DemoForm from '../components/DemoForm.jsx';
 import { useDemoApplication } from '../context/DemoApplicationContext.jsx';
+import { useDemoNavigate } from '../hooks/useDemoRoute.js';
 
 export default function TechnicalPage() {
   const { application, updateApplication } = useDemoApplication();
-  const navigate = useNavigate();
+  const navigate = useDemoNavigate();
 
   return (
     <ApplicationStepLayout currentStep={3} title="Technical details">
@@ -18,45 +18,43 @@ export default function TechnicalPage() {
         <GcdsInput
           inputId="bandwidth"
           name="bandwidth"
-          label="Bandwidth (example value)"
-          hint="Use fictional text; no permitted value or unit is implied."
+          label="Bandwidth example"
+          hint="Illustrative value only. No permitted value or unit is implied."
           value={application.bandwidth}
           required
           validateOn="submit"
           onGcdsInput={(event) => updateApplication('bandwidth', event.detail)}
         />
-        <GcdsSelect
-          selectId="frequency-preference"
+        <GcdsRadios
           name="frequencyPreference"
-          label="Frequency assignment preference (sample)"
-          hint="Placeholder preferences only."
-          defaultValue="Choose an example"
+          legend="Frequency assignment preference"
+          hint="Choose an illustrative preference."
+          options={[
+            { id: 'preference-a', label: 'Example preference A', value: 'example-preference-a' },
+            { id: 'preference-b', label: 'Example preference B', value: 'example-preference-b' },
+          ]}
           value={application.frequencyPreference}
           required
           validateOn="submit"
           onGcdsChange={(event) => updateApplication('frequencyPreference', event.detail)}
-        >
-          <option value="example-preference-a">Example preference A</option>
-          <option value="example-preference-b">Example preference B</option>
-        </GcdsSelect>
-        <GcdsSelect
-          selectId="operating-environment"
+        />
+        <GcdsRadios
           name="operatingEnvironment"
-          label="Operating environment (sample)"
-          hint="These options are illustrative, not eligibility rules."
-          defaultValue="Choose an example"
+          legend="Operating environment"
+          hint="Choose an illustrative option."
+          options={[
+            { id: 'environment-indoor', label: 'Indoor demonstration', value: 'example-indoor' },
+            { id: 'environment-outdoor', label: 'Outdoor demonstration', value: 'example-outdoor' },
+          ]}
           value={application.operatingEnvironment}
           required
           validateOn="submit"
           onGcdsChange={(event) => updateApplication('operatingEnvironment', event.detail)}
-        >
-          <option value="example-indoor">Indoor demonstration</option>
-          <option value="example-outdoor">Outdoor demonstration</option>
-        </GcdsSelect>
+        />
         <GcdsInput
           inputId="power"
           name="power"
-          label="Power (example value)"
+          label="Power example"
           hint="Use fictional text; no threshold or permitted value is implied."
           value={application.power}
           required

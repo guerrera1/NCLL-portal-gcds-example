@@ -1,7 +1,9 @@
 import {
   GcdsButton,
+  GcdsFieldset,
   GcdsHeading,
   GcdsInput,
+  GcdsText,
 } from '@gcds-core/components-react';
 
 export default function BoundaryCoordinateEditor({ coordinates, onChange }) {
@@ -38,36 +40,30 @@ export default function BoundaryCoordinateEditor({ coordinates, onChange }) {
     Number(point.lng) <= 180
   )).length;
   const status = coordinates.length === 0
-    ? 'Add coordinate pairs or draw vertices on the map.'
+    ? 'No coordinate pairs have been added.'
     : `${completeCount} of ${coordinates.length} coordinate pairs are complete and within range.`;
 
   return (
-    <section
-      className="boundary-coordinate-editor d-grid gap-400"
-      id="boundary-coordinate-editor"
-      tabIndex="-1"
-      aria-labelledby="boundary-coordinates-heading"
-    >
-      <div>
-        <GcdsHeading tag="h2" id="boundary-coordinates-heading">Coordinate entry</GcdsHeading>
-        <p>
-          Enter at least three distinct vertices in order. Use decimal degrees for latitude and
-          longitude. These points are illustrative and are not submitted.
-        </p>
-      </div>
-      {coordinates.length === 0 && (
-        <p>No vertices entered. Add a coordinate pair or draw points on the map.</p>
-      )}
-      <div className="boundary-coordinate-list">
+    <section className="d-grid gap-300">
+      <GcdsFieldset
+        id="boundary-coordinate-editor"
+        tabIndex={-1}
+        legend="Coordinate entry"
+        legendSize="h2"
+        hint="Enter decimal degrees. Add at least three complete, distinct pairs in boundary order."
+      >
+        {coordinates.length === 0 && (
+          <GcdsText>No vertices are entered. Add a pair or draw points on the map.</GcdsText>
+        )}
         {coordinates.map((point, index) => (
-          <div className="boundary-coordinate-row d-grid gap-300" key={`boundary-vertex-${index}`}>
+          <div className="d-grid gap-300" key={`boundary-vertex-${index}`}>
             <GcdsHeading tag="h3">Vertex {index + 1}</GcdsHeading>
             <div className="boundary-coordinate-fields d-grid gap-300">
               <GcdsInput
                 inputId={`boundary-latitude-${index}`}
                 name={`boundary-latitude-${index}`}
                 label={`Vertex ${index + 1} latitude`}
-                hint="Decimal degrees, from -90 to 90."
+                hint="From -90 to 90 decimal degrees."
                 type="number"
                 min={-90}
                 max={90}
@@ -81,7 +77,7 @@ export default function BoundaryCoordinateEditor({ coordinates, onChange }) {
                 inputId={`boundary-longitude-${index}`}
                 name={`boundary-longitude-${index}`}
                 label={`Vertex ${index + 1} longitude`}
-                hint="Decimal degrees, from -180 to 180."
+                hint="From -180 to 180 decimal degrees."
                 type="number"
                 min={-180}
                 max={180}
@@ -101,8 +97,8 @@ export default function BoundaryCoordinateEditor({ coordinates, onChange }) {
             </GcdsButton>
           </div>
         ))}
-      </div>
-      <div className="form-actions d-flex flex-wrap gap-300">
+      </GcdsFieldset>
+      <div className="d-grid gap-300">
         <GcdsButton type="button" buttonRole="secondary" onGcdsClick={addVertex}>
           Add vertex
         </GcdsButton>
@@ -123,7 +119,9 @@ export default function BoundaryCoordinateEditor({ coordinates, onChange }) {
           Clear area
         </GcdsButton>
       </div>
-      <p className="boundary-coordinate-status" role="status" aria-live="polite">{status}</p>
+      <GcdsText role="status" aria-live="polite">
+        {status}
+      </GcdsText>
     </section>
   );
 }

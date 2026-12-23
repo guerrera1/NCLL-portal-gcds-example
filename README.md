@@ -25,8 +25,6 @@ Open the local URL Vite prints. The home page offers an unmistakable demo entran
 
 The application fields accept fictional entries for demonstrating validation and review only. Use fictional information. Application fields and boundary coordinates stay in page memory and are not submitted or persisted. The area map makes ordinary OpenStreetMap tile requests for the visible viewport; the tile indices identify that map view, but polygon vertices and application values are not sent. There is no geocoding or location search. The steps and fields are illustrative, not official eligibility criteria or application requirements. Frequency-band options, term labels, technical examples, and counts are placeholders, not permitted values, thresholds, or business rules. Do not enter credentials or real personal, business, or licence information.
 
-An isolated comparison preview is available at `/map-comparison.html`. It presents two unofficial, project-specific patterns on a synthetic grid and remains separate from the application flow. It does not use OpenStreetMap tiles or geographic data.
-
 ## Live demo deployment
 
 The `Deploy demo to GitHub Pages` workflow publishes the application from the
@@ -38,26 +36,23 @@ is not used for deployment.
 
 ## Scope and language status
 
-This standalone prototype uses official GC Design System React components and CSS Shortcuts, with an unofficial Leaflet map composition. It contains no production authentication, application records, backend, geocoder, or connection to a Government of Canada service. English copy is provided; French is not yet translated. A language control makes the incomplete French status explicit rather than presenting English as a finished translation.
+This prototype uses the GC Design System React wrappers, CSS Shortcuts and the official page structure. The Leaflet map is a project-specific composition, not a GCDS component. It contains no production authentication, application records, backend, geocoder, or connection to a Government of Canada service. English copy is provided; French is not yet translated. The language control marks French content as incomplete rather than presenting English as a finished translation.
 
 ## Source notes
 
+- GC Design System component catalogue: https://design-system.canada.ca/en/components/
+- GC Design System basic page template and code:
+  https://design-system.canada.ca/en/page-templates/basic/ and
+  https://design-system.canada.ca/en/page-templates/basic/code/
+- GC Design System React setup: https://design-system.canada.ca/en/start-to-use/develop/react/
+- GC Design System form validation: https://design-system.canada.ca/en/components/validate-form-components/
+- GC Design System CSS Shortcuts: https://design-system.canada.ca/en/css-shortcuts/
+- GC Design System accessibility guidance: https://design-system.canada.ca/en/accessibility/
+- Installed GCDS component APIs: `node_modules/@gcds-core/components/dist/types/components.d.ts`
 - OpenStreetMap tile URL: https://tile.openstreetmap.org/{z}/{x}/{y}.png
 - OpenStreetMap Tile Usage Policy: https://operations.osmfoundation.org/policies/tiles/
 - OpenStreetMap attribution and copyright: https://www.openstreetmap.org/copyright
 - Leaflet 1.9.4 reference: https://leafletjs.com/reference-1.9.4.html
-- GCDS React installation: https://design-system.canada.ca/en/start-to-use/develop/react/
-- GCDS header: https://design-system.canada.ca/en/components/header/
-- GCDS footer: https://design-system.canada.ca/en/components/footer/
-- GCDS stepper: https://design-system.canada.ca/en/components/stepper/
-- GCDS input: https://design-system.canada.ca/en/components/input/
-- GCDS date input: https://design-system.canada.ca/en/components/date-input/
-- GCDS select: https://design-system.canada.ca/en/components/select/
-- GCDS radios: https://design-system.canada.ca/en/components/radios/
-- GCDS card: https://design-system.canada.ca/en/components/card/
-- GCDS grid and container: https://design-system.canada.ca/en/components/grid/
-- GCDS CSS Shortcuts: https://design-system.canada.ca/en/css-shortcuts/
-- Accessibility guidance: https://design-system.canada.ca/en/accessibility/
 
 Installed component and React wrapper version: `@gcds-core/components` and
 `@gcds-core/components-react` 1.9.0. CSS Shortcuts: 1.2.0.

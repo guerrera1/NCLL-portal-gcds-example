@@ -1,12 +1,12 @@
 import { GcdsInput } from '@gcds-core/components-react';
-import { useNavigate } from 'react-router-dom';
 import ApplicationStepLayout from '../components/ApplicationStepLayout.jsx';
 import DemoForm from '../components/DemoForm.jsx';
 import { useDemoApplication } from '../context/DemoApplicationContext.jsx';
+import { useDemoNavigate } from '../hooks/useDemoRoute.js';
 
 export default function ContactPage() {
   const { application, updateApplication } = useDemoApplication();
-  const navigate = useNavigate();
+  const navigate = useDemoNavigate();
 
   return (
     <ApplicationStepLayout currentStep={2} title="Contact information">
@@ -19,6 +19,7 @@ export default function ContactPage() {
           inputId="applicant-name"
           name="applicantName"
           label="Applicant name"
+          hint="Use fictional details only."
           value={application.applicantName}
           required
           validateOn="submit"
@@ -37,7 +38,7 @@ export default function ContactPage() {
           name="email"
           label="Contact email"
           type="email"
-          hint="A fictional example address is prefilled."
+          hint="This fictional address is for demonstration only."
           value={application.email}
           required
           validateOn="submit"

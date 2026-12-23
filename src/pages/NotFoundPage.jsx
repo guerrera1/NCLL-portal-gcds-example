@@ -1,16 +1,19 @@
-import { GcdsButton, GcdsHeading } from '@gcds-core/components-react';
-import { useNavigate } from 'react-router-dom';
+import { GcdsButton, GcdsText } from '@gcds-core/components-react';
+import DemoNotices from '../components/DemoNotices.jsx';
+import PageIntro from '../components/PageIntro.jsx';
+import { useDemoNavigate } from '../hooks/useDemoRoute.js';
 
 export default function NotFoundPage() {
-  const navigate = useNavigate();
+  const navigate = useDemoNavigate();
 
   return (
-    <section className="page-stack d-grid gap-600">
-      <GcdsHeading tag="h1">Page not found</GcdsHeading>
-      <p>This route is not part of the demo.</p>
-      <GcdsButton type="button" onGcdsClick={() => navigate('/')}>
+    <div className="d-grid gap-600">
+      <PageIntro title="Page not found" />
+      <DemoNotices />
+      <GcdsText>This route is not part of the demo.</GcdsText>
+      <GcdsButton type="button" buttonRole="primary" onGcdsClick={() => navigate('/')}>
         Return to the demo entry
       </GcdsButton>
-    </section>
+    </div>
   );
 }

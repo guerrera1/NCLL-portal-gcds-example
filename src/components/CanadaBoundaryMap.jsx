@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GcdsNotice } from '@gcds-core/components-react';
+import { GcdsAlert, GcdsText } from '@gcds-core/components-react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { getValidCoordinates } from '../utils/licenceArea.js';
@@ -27,6 +27,19 @@ function setInitialView(map, coordinates) {
   map.fitBounds(L.latLngBounds(latLngs), { padding: [24, 24], maxZoom: 9 });
 }
 
+function getBoundaryColours() {
+  const rootStyles = getComputedStyle(document.documentElement);
+  const boundaryColor = rootStyles.getPropertyValue('--gcds-color-blue-700').trim();
+  const boundaryFillColor = rootStyles.getPropertyValue('--gcds-color-blue-100').trim();
+  const markerFillColor = rootStyles.getPropertyValue('--gcds-color-white').trim();
+
+  if (!boundaryColor || !boundaryFillColor || !markerFillColor) {
+    throw new Error('Required GC Design System map colour tokens are unavailable.');
+  }
+
+  return { boundaryColor, boundaryFillColor, markerFillColor };
+}
+
 export default function CanadaBoundaryMap({
   coordinates,
   onCoordinatesChange,
@@ -37,6 +50,7 @@ export default function CanadaBoundaryMap({
   const mapElement = useRef(null);
   const mapRef = useRef(null);
   const boundaryLayerRef = useRef(null);
+  const boundaryColoursRef = useRef(null);
   const coordinatesRef = useRef(coordinates);
   const changeCoordinatesRef = useRef(onCoordinatesChange);
   const [tileError, setTileError] = useState(false);
@@ -58,6 +72,8 @@ export default function CanadaBoundaryMap({
     });
 
     setInitialView(map, getValidCoordinates(coordinatesRef.current));
+
+    boundaryColoursRef.current = getBoundaryColours();
 
     const tileLayer = L.tileLayer(TILE_URL, {
       minZoom: 3,
@@ -93,6 +109,7 @@ export default function CanadaBoundaryMap({
       map.remove();
       mapRef.current = null;
       boundaryLayerRef.current = null;
+      boundaryColoursRef.current = null;
     };
   }, [drawingEnabled]);
 
@@ -102,19 +119,21 @@ export default function CanadaBoundaryMap({
 
     const validCoordinates = getValidCoordinates(coordinates);
     const latLngs = validCoordinates.map((point) => [point.lat, point.lng]);
+    const boundaryColours = boundaryColoursRef.current;
     boundaryLayer.clearLayers();
+    if (!boundaryColours) return;
 
     if (latLngs.length >= 3) {
       L.polygon(latLngs, {
-        color: '#005ea8',
-        fillColor: '#1d70b8',
+        color: boundaryColours.boundaryColor,
+        fillColor: boundaryColours.boundaryFillColor,
         fillOpacity: 0.2,
         weight: 3,
         interactive: false,
       }).addTo(boundaryLayer);
     } else if (latLngs.length === 2) {
       L.polyline(latLngs, {
-        color: '#005ea8',
+        color: boundaryColours.boundaryColor,
         weight: 3,
         interactive: false,
       }).addTo(boundaryLayer);
@@ -122,8 +141,8 @@ export default function CanadaBoundaryMap({
 
     validCoordinates.forEach((point, index) => {
       L.circleMarker([point.lat, point.lng], {
-        color: '#005ea8',
-        fillColor: '#ffffff',
+        color: boundaryColours.boundaryColor,
+        fillColor: boundaryColours.markerFillColor,
         fillOpacity: 1,
         radius: 5,
         weight: 2,
@@ -144,14 +163,12 @@ export default function CanadaBoundaryMap({
         aria-describedby={descriptionId}
       />
       {tileError && (
-        <GcdsNotice
-          noticeRole="warning"
-          noticeTitle="Some map tiles could not be loaded"
-          noticeTitleTag="h3"
-        >
-          The coordinate fields remain available to define or edit the boundary without the
-          basemap.
-        </GcdsNotice>
+        <GcdsAlert alertRole="info" heading="Map tiles could not be loaded">
+          <GcdsText>
+            The coordinate fields remain available to define or edit the boundary without the
+            basemap.
+          </GcdsText>
+        </GcdsAlert>
       )}
     </div>
   );

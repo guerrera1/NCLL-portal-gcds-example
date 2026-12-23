@@ -1,28 +1,35 @@
 import {
   GcdsContainer,
+  GcdsDateModified,
   GcdsFooter,
   GcdsHeader,
   GcdsNavLink,
-  GcdsNotice,
   GcdsTopNav,
 } from '@gcds-core/components-react';
 import { useEffect } from 'react';
-import { useHref, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { useDemoHref, useDemoNavigate } from '../hooks/useDemoRoute.js';
 
-const footerLinks = {
+const footerSubLinks = {
   'Privacy notice': 'https://www.canada.ca/en/transparency/privacy.html',
   'Terms and conditions': 'https://www.canada.ca/en/transparency/terms.html',
 };
 
 export default function DemoLayout({ children }) {
   const location = useLocation();
-  const homeHref = useHref('/');
-  const portalHref = useHref('/portal');
-  const applicationHref = useHref('/applications/new/frequency');
-  const currentHref = useHref(location.pathname);
   const isFrench = new URLSearchParams(location.search).get('lang') === 'fr';
   const otherLanguage = isFrench ? 'en' : 'fr';
-  const languageHref = `${currentHref}?lang=${otherLanguage}`;
+  const homeHref = useDemoHref('/');
+  const portalHref = useDemoHref('/portal');
+  const applicationHref = useDemoHref('/applications/new/frequency');
+  const languageHref = useDemoHref(location.pathname, otherLanguage);
+  const navigate = useDemoNavigate();
+  const footerContextualLinks = { 'Demo entry': homeHref };
+
+  useEffect(() => {
+    document.documentElement.lang = isFrench ? 'fr' : 'en';
+    document.documentElement.dir = 'ltr';
+  }, [isFrench]);
 
   useEffect(() => {
     document.getElementById('main-content')?.focus();
@@ -30,39 +37,61 @@ export default function DemoLayout({ children }) {
   }, [location.pathname]);
 
   return (
-    <>
+    <div id="app-shell">
       <GcdsHeader
+        lang={isFrench ? 'fr' : 'en'}
         langHref={languageHref}
         skipToHref="#main-content"
       >
-        <GcdsTopNav label="NCLL Portal navigation" alignment="end" slot="menu">
-          <GcdsNavLink href={homeHref} slot="home">NCLL Portal</GcdsNavLink>
-          <GcdsNavLink href={portalHref}>Demo dashboard</GcdsNavLink>
-          <GcdsNavLink href={applicationHref}>Sample application</GcdsNavLink>
+        <GcdsTopNav label="NCLL Portal navigation" alignment="end" lang="en" slot="menu">
+          <GcdsNavLink
+            href={homeHref}
+            slot="home"
+            current={location.pathname === '/'}
+            onGcdsClick={(event) => {
+              event.preventDefault();
+              navigate('/');
+            }}
+          >
+            NCLL Portal
+          </GcdsNavLink>
+          <GcdsNavLink
+            href={portalHref}
+            current={location.pathname === '/portal'}
+            onGcdsClick={(event) => {
+              event.preventDefault();
+              navigate('/portal');
+            }}
+          >
+            Demo dashboard
+          </GcdsNavLink>
+          <GcdsNavLink
+            href={applicationHref}
+            current={location.pathname.startsWith('/applications/new/')}
+            onGcdsClick={(event) => {
+              event.preventDefault();
+              navigate('/applications/new/frequency');
+            }}
+          >
+            Sample application
+          </GcdsNavLink>
         </GcdsTopNav>
       </GcdsHeader>
 
-      <div lang="en">
-        <GcdsContainer layout="page">
-          <div className="notice-stack d-grid gap-300">
-            <GcdsNotice noticeRole="warning" noticeTitle="Demonstration only" noticeTitleTag="h2">
-              This is a simulated design concept, not an official service. Do not enter credentials
-              or real personal, business, or licence information. Nothing is submitted or saved.
-            </GcdsNotice>
-            {isFrench && (
-              <GcdsNotice noticeRole="info" noticeTitle="French translation incomplete" noticeTitleTag="h2">
-                This demo is still shown in English. French content has not been translated.
-              </GcdsNotice>
-            )}
-          </div>
-
-          <main id="main-content" className="page-main" tabIndex="-1">
+      <GcdsContainer id="main-content" layout="page" tag="main" lang="en" tabIndex={-1}>
+        <div className="page-main d-grid gap-600">
             {children}
-          </main>
-        </GcdsContainer>
+        </div>
+        <GcdsDateModified type="version">0.1.0</GcdsDateModified>
+      </GcdsContainer>
 
-        <GcdsFooter display="compact" subLinks={footerLinks} />
-      </div>
-    </>
+      <GcdsFooter
+        display="compact"
+        contextualHeading="NCLL Portal demonstration"
+        contextualLinks={footerContextualLinks}
+        lang="en"
+        subLinks={footerSubLinks}
+      />
+    </div>
   );
 }

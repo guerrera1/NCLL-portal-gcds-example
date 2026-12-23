@@ -1,12 +1,12 @@
-import { GcdsDateInput, GcdsInput } from '@gcds-core/components-react';
-import { useNavigate } from 'react-router-dom';
+import { GcdsDateInput, GcdsInput, GcdsRadios } from '@gcds-core/components-react';
 import ApplicationStepLayout from '../components/ApplicationStepLayout.jsx';
 import DemoForm from '../components/DemoForm.jsx';
 import { useDemoApplication } from '../context/DemoApplicationContext.jsx';
+import { useDemoNavigate } from '../hooks/useDemoRoute.js';
 
 export default function GeneralPage() {
   const { application, updateApplication } = useDemoApplication();
-  const navigate = useNavigate();
+  const navigate = useDemoNavigate();
 
   return (
     <ApplicationStepLayout currentStep={1} title="General information">
@@ -18,26 +18,31 @@ export default function GeneralPage() {
         <GcdsInput
           inputId="reference"
           name="reference"
-          label="Reference (optional)"
-          hint="An invented note to help organize this demo."
+          label="Reference"
+          hint="Optional. Use an invented note for this demo."
           value={application.reference}
           onGcdsInput={(event) => updateApplication('reference', event.detail)}
         />
         <GcdsDateInput
           name="effectiveDate"
-          legend="Preferred effective date (optional)"
-          format="full"
-          hint="This example date has no effect on a real service."
+          legend="Preferred effective date"
+          format="iso"
+          hint="Optional. Enter the date as year, month, day."
           value={application.effectiveDate}
           onGcdsInput={(event) => updateApplication('effectiveDate', event.detail)}
         />
-        <GcdsInput
-          inputId="licence-term"
+        <GcdsRadios
           name="licenceTerm"
-          label="Licence term (illustrative)"
-          hint="Use an invented term label; no duration or business rule is implied."
+          legend="Licence term example"
+          hint="These placeholder choices do not state a service rule."
+          options={[
+            { id: 'term-a', label: 'Example term A', value: 'example-term-a' },
+            { id: 'term-b', label: 'Example term B', value: 'example-term-b' },
+          ]}
           value={application.licenceTerm}
-          onGcdsInput={(event) => updateApplication('licenceTerm', event.detail)}
+          required
+          validateOn="submit"
+          onGcdsChange={(event) => updateApplication('licenceTerm', event.detail)}
         />
       </DemoForm>
     </ApplicationStepLayout>

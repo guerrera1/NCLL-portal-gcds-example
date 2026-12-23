@@ -5,8 +5,8 @@ const DemoApplicationContext = createContext(null);
 const initialApplication = {
   frequencyBand: '',
   reference: 'DEMO-REF-01',
-  effectiveDate: '2030-01-15',
-  licenceTerm: 'Example term A',
+  effectiveDate: '',
+  licenceTerm: 'example-term-a',
   applicantName: 'Alex Sample',
   organization: 'Example Research Co-operative',
   email: 'alex.sample@example.invalid',

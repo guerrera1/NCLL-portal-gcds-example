@@ -1,40 +1,40 @@
-import { GcdsHeading, GcdsSelect } from '@gcds-core/components-react';
-import { useNavigate } from 'react-router-dom';
+import { GcdsRadios } from '@gcds-core/components-react';
+import { useDemoNavigate } from '../hooks/useDemoRoute.js';
+import DemoNotices from '../components/DemoNotices.jsx';
 import DemoForm from '../components/DemoForm.jsx';
+import PageIntro from '../components/PageIntro.jsx';
 import { useDemoApplication } from '../context/DemoApplicationContext.jsx';
 
 export default function FrequencyPage() {
   const { application, updateApplication } = useDemoApplication();
-  const navigate = useNavigate();
+  const navigate = useDemoNavigate();
 
   return (
-    <section className="page-stack d-grid gap-600">
-      <div>
-        <GcdsHeading tag="h1">Choose a frequency band</GcdsHeading>
-        <p>
-          Select an invented option to continue through the sample flow. These labels do not
-          represent permitted bands, availability, or licensing advice.
-        </p>
-      </div>
+    <div className="d-grid gap-600">
+      <PageIntro
+        title="Choose a frequency band"
+        description="Choose an illustrative option. These labels do not indicate availability, permitted use, or licensing advice."
+      />
+      <DemoNotices />
       <DemoForm
         onBack={() => navigate('/portal')}
         onValid={() => navigate('/applications/new/general')}
+        backLabel="Back to the portal"
       >
-        <GcdsSelect
-          selectId="frequency-band"
+        <GcdsRadios
           name="frequencyBand"
-          label="Sample frequency band"
-          hint="Placeholder choices for this prototype only."
-          defaultValue="Choose an example"
+          legend="Sample frequency band"
+          hint="Select one illustrative option."
+          options={[
+            { id: 'band-3900', label: '3900 MHz', value: '3900-mhz' },
+            { id: 'band-28ghz', label: '28 GHz', value: '28-ghz' },
+          ]}
           value={application.frequencyBand}
           required
           validateOn="submit"
           onGcdsChange={(event) => updateApplication('frequencyBand', event.detail)}
-        >
-          <option value="example-band-a">Example band A</option>
-          <option value="example-band-b">Example band B</option>
-        </GcdsSelect>
+        />
       </DemoForm>
-    </section>
+    </div>
   );
 }
