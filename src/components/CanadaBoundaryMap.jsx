@@ -78,7 +78,6 @@ export default function CanadaBoundaryMap({
     const tileLayer = L.tileLayer(TILE_URL, {
       minZoom: 3,
       maxZoom: 19,
-      noWrap: true,
       attribution: TILE_ATTRIBUTION,
     });
     tileLayer.on('tileerror', () => setTileError(true));
